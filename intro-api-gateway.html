@@ -1,0 +1,1337 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111118">
+
+    <title>API Gateway | مدیریت یکپارچه APIها | Elnus</title>
+    <meta name="description" content="API Gateway إلنوس راهکاری برای ایجاد، مدیریت و ارائه ارتباطات API میان اپلیکیشن‌ها، سرویس‌ها و سامانه‌های مختلف است.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #111118;
+            --surface: #1B1B25;
+            --surface-2: #22222E;
+            --surface-3: #292938;
+            --coral: #FF7566;
+            --coral-hover: #FF8A7D;
+            --purple: #5B5CE2;
+            --deep: #27264A;
+            --text: #F5F5F7;
+            --text-secondary: #B5B5C1;
+            --muted: #858594;
+            --border: rgba(255,255,255,.09);
+            --soft-coral: rgba(255,117,102,.10);
+            --soft-purple: rgba(91,92,226,.13);
+            --container: 1180px;
+            --radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: "Vazirmatn", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.9;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: min(var(--container), calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-heading {
+            max-width: 720px;
+            margin: 0 auto 52px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--coral);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            margin-bottom: 16px;
+        }
+
+            .eyebrow::before {
+                content: "";
+                width: 7px;
+                height: 7px;
+                background: var(--coral);
+                border-radius: 50%;
+                box-shadow: 0 0 14px rgba(255,117,102,.7);
+            }
+
+        h1, h2, h3, p {
+            overflow-wrap: break-word;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(25px, 3vw, 36px);
+            line-height: 1.6;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .section-heading p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 2.1;
+        }
+
+        /* Buttons */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 50px;
+            padding: 11px 23px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .25s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--coral);
+            color: #19151A;
+        }
+
+            .btn-primary:hover {
+                background: var(--coral-hover);
+                transform: translateY(-2px);
+                box-shadow: 0 10px 30px rgba(255,117,102,.17);
+            }
+
+        .btn-outline {
+            border-color: var(--border);
+            color: var(--text);
+            background: rgba(255,255,255,.025);
+        }
+
+            .btn-outline:hover {
+                border-color: rgba(255,117,102,.5);
+                color: var(--coral);
+                transform: translateY(-2px);
+            }
+
+        .arrow {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* Hero */
+
+        .hero {
+            position: relative;
+            min-height: 640px;
+            display: flex;
+            align-items: center;
+            padding: 90px 0 100px;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 18% 45%, rgba(91,92,226,.16), transparent 38%), radial-gradient(ellipse at 85% 10%, rgba(255,117,102,.09), transparent 34%), var(--bg);
+        }
+
+            .hero::before {
+                content: "";
+                position: absolute;
+                width: 500px;
+                height: 500px;
+                border: 1px solid rgba(255,255,255,.035);
+                border-radius: 50%;
+                left: -190px;
+                top: -220px;
+                box-shadow: 0 0 0 55px rgba(255,255,255,.012), 0 0 0 110px rgba(255,255,255,.009);
+                pointer-events: none;
+            }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 55px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 620px;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 13px;
+            border: 1px solid rgba(255,117,102,.2);
+            background: var(--soft-coral);
+            border-radius: 30px;
+            color: var(--coral);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+            .hero-label span {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: var(--coral);
+            }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 57px);
+            line-height: 1.45;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1.3px;
+        }
+
+            .hero h1 strong {
+                color: var(--coral);
+                font-weight: 800;
+            }
+
+        .hero-description {
+            max-width: 580px;
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 2.2;
+            margin-bottom: 30px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-note {
+            margin-top: 25px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Abstract hero illustration */
+
+        .gateway-visual {
+            min-height: 390px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            direction: ltr;
+        }
+
+        .visual-glow {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: rgba(91,92,226,.16);
+            filter: blur(70px);
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px solid rgba(255,255,255,.10);
+            border-radius: 50%;
+            transform: rotate(-24deg);
+        }
+
+        .orbit-one {
+            width: 360px;
+            height: 160px;
+        }
+
+        .orbit-two {
+            width: 390px;
+            height: 245px;
+            transform: rotate(38deg);
+        }
+
+        .gateway-core {
+            position: relative;
+            z-index: 2;
+            width: 150px;
+            height: 150px;
+            border-radius: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+            background: linear-gradient(145deg, #30304A, #1C1C2B);
+            border: 1px solid rgba(255,117,102,.35);
+            box-shadow: 0 0 55px rgba(255,117,102,.13), inset 0 1px rgba(255,255,255,.12);
+        }
+
+        .core-icon {
+            width: 56px;
+            height: 56px;
+            display: grid;
+            place-items: center;
+            color: var(--coral);
+        }
+
+            .core-icon svg {
+                width: 48px;
+                height: 48px;
+            }
+
+        .gateway-core strong {
+            font-size: 14px;
+            color: var(--text);
+            direction: ltr;
+        }
+
+        .visual-node {
+            position: absolute;
+            z-index: 3;
+            min-width: 112px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: rgba(27,27,37,.94);
+            box-shadow: 0 12px 35px rgba(0,0,0,.2);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+            .visual-node svg {
+                width: 19px;
+                height: 19px;
+                flex-shrink: 0;
+            }
+
+        .node-one {
+            top: 48px;
+            right: 8px;
+        }
+
+        .node-two {
+            bottom: 45px;
+            right: 18px;
+        }
+
+        .node-three {
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+        }
+
+        .node-four {
+            bottom: 20px;
+            left: 55px;
+        }
+
+        .node-icon-coral {
+            color: var(--coral);
+        }
+
+        .node-icon-purple {
+            color: #9293FF;
+        }
+
+        .connection {
+            position: absolute;
+            z-index: 1;
+            width: 95px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,117,102,.6), transparent);
+        }
+
+        .connection-one {
+            top: 125px;
+            right: 95px;
+            transform: rotate(25deg);
+        }
+
+        .connection-two {
+            bottom: 125px;
+            right: 95px;
+            transform: rotate(-25deg);
+        }
+
+        /* Problem section */
+
+        .problem-section {
+            background: #15151E;
+            border-top: 1px solid rgba(255,255,255,.035);
+            border-bottom: 1px solid rgba(255,255,255,.035);
+        }
+
+        .problem-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+            .problem-content h2 {
+                font-size: clamp(26px, 3vw, 36px);
+                line-height: 1.65;
+                margin-bottom: 20px;
+            }
+
+            .problem-content p {
+                color: var(--text-secondary);
+                font-size: 15px;
+                line-height: 2.3;
+            }
+
+        .problem-highlight {
+            color: var(--coral);
+            font-weight: 700;
+        }
+
+        /* Profiles */
+
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .profile-card {
+            position: relative;
+            padding: 30px 26px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            transition: .3s ease;
+            overflow: hidden;
+        }
+
+            .profile-card::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                right: 25px;
+                left: 25px;
+                height: 2px;
+                background: linear-gradient(90deg, transparent, var(--coral), transparent);
+                opacity: 0;
+                transition: .3s ease;
+            }
+
+            .profile-card:hover {
+                transform: translateY(-6px);
+                border-color: rgba(255,117,102,.3);
+                background: #20202B;
+            }
+
+                .profile-card:hover::before {
+                    opacity: 1;
+                }
+
+        .profile-icon {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            background: var(--soft-coral);
+            border-radius: 15px;
+            color: var(--coral);
+            margin-bottom: 22px;
+        }
+
+            .profile-icon.purple {
+                background: var(--soft-purple);
+                color: #999AFF;
+            }
+
+            .profile-icon svg {
+                width: 26px;
+                height: 26px;
+            }
+
+        .profile-code {
+            display: inline-block;
+            color: var(--muted);
+            font-size: 11px;
+            direction: ltr;
+            margin-bottom: 8px;
+        }
+
+        .profile-card h3 {
+            font-size: 19px;
+            margin-bottom: 13px;
+        }
+
+        .profile-card p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 2.15;
+        }
+
+        .profile-tag {
+            display: inline-flex;
+            margin-top: 20px;
+            padding: 5px 10px;
+            border-radius: 7px;
+            background: rgba(255,255,255,.045);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* Capabilities */
+
+        .capabilities-section {
+            background: #15151E;
+            border-block: 1px solid rgba(255,255,255,.035);
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .capability {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: rgba(255,255,255,.018);
+            transition: .25s ease;
+        }
+
+            .capability:hover {
+                border-color: rgba(91,92,226,.45);
+                background: rgba(91,92,226,.055);
+            }
+
+        .capability-icon {
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: var(--soft-purple);
+            color: #A1A2FF;
+        }
+
+            .capability-icon svg {
+                width: 21px;
+                height: 21px;
+            }
+
+        .capability h3 {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .capability p {
+            font-size: 12px;
+            line-height: 1.9;
+            color: var(--text-secondary);
+        }
+
+        /* Ecosystem */
+
+        .ecosystem {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ecosystem-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+            padding: 55px;
+            border-radius: 25px;
+            background: radial-gradient(ellipse at 0% 100%, rgba(91,92,226,.17), transparent 50%), linear-gradient(135deg, #222231, #191923);
+            border: 1px solid var(--border);
+        }
+
+        .ecosystem-content h2 {
+            font-size: clamp(25px, 3vw, 34px);
+            line-height: 1.7;
+            margin-bottom: 17px;
+        }
+
+        .ecosystem-content p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 2.25;
+        }
+
+        .ecosystem-points {
+            display: grid;
+            gap: 13px;
+            margin-top: 25px;
+        }
+
+        .ecosystem-point {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--soft-coral);
+            color: var(--coral);
+            flex-shrink: 0;
+            font-size: 13px;
+        }
+
+        .ecosystem-art {
+            min-height: 260px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ecosystem-hub {
+            width: 120px;
+            height: 120px;
+            border-radius: 28px;
+            background: linear-gradient(145deg, #3B3B68, #262644);
+            border: 1px solid rgba(255,255,255,.15);
+            display: grid;
+            place-items: center;
+            color: #FF9A8F;
+            box-shadow: 0 0 55px rgba(91,92,226,.2);
+            z-index: 2;
+        }
+
+            .ecosystem-hub svg {
+                width: 55px;
+                height: 55px;
+            }
+
+        .ecosystem-satellite {
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 20px;
+            background: #292938;
+            display: grid;
+            place-items: center;
+            color: #A1A2FF;
+        }
+
+            .ecosystem-satellite svg {
+                width: 27px;
+                height: 27px;
+            }
+
+        .sat-one {
+            top: 0;
+            right: 12%;
+        }
+
+        .sat-two {
+            bottom: 0;
+            right: 12%;
+        }
+
+        .sat-three {
+            top: 50%;
+            left: 3%;
+            transform: translateY(-50%);
+        }
+
+        .ecosystem-line {
+            position: absolute;
+            width: 100px;
+            height: 1px;
+            background: rgba(255,255,255,.14);
+        }
+
+        .line-one {
+            top: 25%;
+            right: 28%;
+            transform: rotate(32deg);
+        }
+
+        .line-two {
+            bottom: 25%;
+            right: 28%;
+            transform: rotate(-32deg);
+        }
+
+        .line-three {
+            left: 24%;
+            top: 50%;
+        }
+
+        /* CTA */
+
+        .cta-section {
+            padding: 85px 0 100px;
+        }
+
+        .cta-card {
+            text-align: center;
+            padding: 65px 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,117,102,.18);
+            background: radial-gradient(ellipse at 50% 110%, rgba(255,117,102,.14), transparent 60%), linear-gradient(135deg, #242331, #1B1B25);
+        }
+
+            .cta-card h2 {
+                font-size: clamp(25px, 3.5vw, 37px);
+                line-height: 1.7;
+                margin-bottom: 15px;
+            }
+
+            .cta-card p {
+                max-width: 650px;
+                margin: 0 auto 28px;
+                color: var(--text-secondary);
+                font-size: 14px;
+                line-height: 2.2;
+            }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            font-size: 18px;
+            font-weight: 800;
+            direction: ltr;
+        }
+
+            .footer-brand span {
+                color: var(--coral);
+            }
+
+        .footer-copy {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            font-size: 12px;
+            transition: .2s ease;
+        }
+
+            .footer-link:hover {
+                color: var(--coral);
+            }
+
+        /* Responsive */
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .hero-content {
+                max-width: 750px;
+                margin: auto;
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-inline: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .gateway-visual {
+                min-height: 340px;
+                max-width: 500px;
+                width: 100%;
+                margin: 0 auto;
+            }
+
+            .profiles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                padding: 25px;
+            }
+
+            .capabilities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .ecosystem-card {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 40px;
+            }
+
+            .ecosystem-content {
+                text-align: center;
+            }
+
+            .ecosystem-points {
+                width: fit-content;
+                margin-inline: auto;
+                text-align: right;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: min(100% - 36px, var(--container));
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 75px 0 55px;
+            }
+
+                .hero h1 {
+                    font-size: 35px;
+                }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+                .hero-actions .btn {
+                    width: 100%;
+                }
+
+            .gateway-visual {
+                min-height: 290px;
+                transform: scale(.9);
+                margin-block: -10px;
+            }
+
+            .orbit-one {
+                width: 300px;
+            }
+
+            .orbit-two {
+                width: 320px;
+            }
+
+            .gateway-core {
+                width: 125px;
+                height: 125px;
+            }
+
+            .visual-node {
+                min-width: auto;
+                padding: 9px 10px;
+                font-size: 10px;
+            }
+
+            .node-one {
+                right: 0;
+                top: 22px;
+            }
+
+            .node-two {
+                right: 0;
+                bottom: 20px;
+            }
+
+            .node-three {
+                left: 0;
+            }
+
+            .node-four {
+                left: 15px;
+                bottom: 0;
+            }
+
+            .section-heading {
+                margin-bottom: 35px;
+            }
+
+                .section-heading h2 {
+                    font-size: 26px;
+                }
+
+                .section-heading p {
+                    font-size: 13px;
+                }
+
+            .capabilities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ecosystem-card {
+                padding: 30px 20px;
+            }
+
+            .ecosystem-art {
+                min-height: 230px;
+                transform: scale(.9);
+            }
+
+            .cta-section {
+                padding: 55px 0 70px;
+            }
+
+            .cta-card {
+                padding: 45px 22px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="container hero-grid">
+
+            <div class="hero-content">
+                <div class="hero-label">
+                    <span></span>
+                    زیرساخت ارتباطی خدمات دیجیتال
+                </div>
+
+                <h1>
+                    مدیریت و ارائه یکپارچه
+                    <strong>APIها</strong>
+                    در بستر إلنوس
+                </h1>
+
+                <p class="hero-description">
+                    API Gateway إلنوس راهکاری برای ایجاد، مدیریت و ارائه ارتباطات API میان اپلیکیشن‌ها، سرویس‌ها و سامانه‌های مختلف است؛ بستری برای اتصال ساده‌تر، مدیریت متمرکز و توسعه خدمات دیجیتال.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#profiles" class="btn btn-primary">
+                        آشنایی با قابلیت‌ها
+                        <span class="arrow">←</span>
+                    </a>
+
+                    <a href="#ecosystem" class="btn btn-outline">
+                        اکوسیستم Elnus
+                    </a>
+                </div>
+
+                <p class="hero-note">
+                    یکی از اجزای زیرساختی پلتفرم خدمات دیجیتال Elnus
+                </p>
+            </div>
+
+            <div class="gateway-visual" aria-hidden="true">
+                <div class="visual-glow"></div>
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="connection connection-one"></div>
+                <div class="connection connection-two"></div>
+
+                <div class="gateway-core">
+                    <div class="core-icon">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <rect x="5" y="5" width="38" height="38" rx="11" stroke="currentColor" stroke-width="2" />
+                            <path d="M17 17L11 24L17 31M31 17L37 24L31 31M27 14L21 34" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <strong>API GATEWAY</strong>
+                </div>
+
+                <div class="visual-node node-one">
+                    <svg class="node-icon-coral" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.7" />
+                        <path d="M8 9H16M8 13H13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                    </svg>
+                    Applications
+                </div>
+
+                <div class="visual-node node-two">
+                    <svg class="node-icon-purple" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7" />
+                        <path d="M3.8 12H20.2M12 3.5C14.3 6 15.2 8.8 15.2 12C15.2 15.2 14.3 18 12 20.5C9.7 18 8.8 15.2 8.8 12C8.8 8.8 9.7 6 12 3.5Z" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                    External APIs
+                </div>
+
+                <div class="visual-node node-three">
+                    <svg class="node-icon-coral" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="1.7" />
+                        <path d="M12 12L20 7.5M12 12V21M12 12L4 7.5" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                    Services
+                </div>
+
+                <div class="visual-node node-four">
+                    <svg class="node-icon-purple" viewBox="0 0 24 24" fill="none">
+                        <path d="M5 7H19M5 12H19M5 17H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                        <circle cx="17" cy="17" r="2" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                    Webhooks
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Problem -->
+        <section class="section problem-section">
+            <div class="container">
+                <div class="problem-content">
+                    <span class="eyebrow">چرا API Gateway؟</span>
+
+                    <h2>
+                        ارتباط میان سرویس‌ها را
+                        <span class="problem-highlight">ساده‌تر مدیریت کنید</span>
+                    </h2>
+
+                    <p>
+                        با گسترش خدمات دیجیتال، ارتباط میان سامانه‌ها و اپلیکیشن‌های مختلف به یکی از نیازهای اصلی کسب‌وکارها تبدیل شده است. API Gateway إلنوس با فراهم‌کردن یک بستر یکپارچه، به شما کمک می‌کند ارتباطات API را متمرکزتر مدیریت کنید، دسترسی‌ها را متناسب با نوع مصرف‌کننده تعریف کنید و مسیر توسعه و اتصال سرویس‌های دیجیتال را ساده‌تر سازید.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profiles -->
+        <section class="section" id="profiles">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">الگوهای ارتباطی</span>
+                    <h2>متناسب با هر نوع ارتباط، یک الگوی مناسب</h2>
+                    <p>
+                        برای ارتباط میان اپلیکیشن‌ها، سامانه‌های خارجی و سرویس‌ها، الگوی مناسب خود را انتخاب کنید.
+                    </p>
+                </div>
+
+                <div class="profiles-grid">
+
+                    <article class="profile-card">
+                        <div class="profile-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="5" y="2.8" width="14" height="18.4" rx="3" stroke="currentColor" stroke-width="1.7" />
+                                <path d="M9 6H15M10 18H14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                            </svg>
+                        </div>
+
+                        <span class="profile-code">BFF</span>
+                        <h3>Backend for Frontend</h3>
+
+                        <p>
+                            ایجاد لایه ارتباطی متناسب با نیاز اپلیکیشن‌ها و ارائه APIهای اختصاصی به آن‌ها. این الگو می‌تواند از روش‌های احراز هویت کاربر مانند نام کاربری و رمز عبور یا رمز یک‌بارمصرف پشتیبانی کند.
+                        </p>
+
+                        <span class="profile-tag">ارتباط اپلیکیشن و سرویس</span>
+                    </article>
+
+                    <article class="profile-card">
+                        <div class="profile-icon purple">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7" />
+                                <path d="M3 12H21M12 3C14.5 5.5 15.5 8.5 15.5 12C15.5 15.5 14.5 18.5 12 21C9.5 18.5 8.5 15.5 8.5 12C8.5 8.5 9.5 5.5 12 3Z" stroke="currentColor" stroke-width="1.5" />
+                            </svg>
+                        </div>
+
+                        <span class="profile-code">THIRD-PARTY</span>
+                        <h3>Third-party API</h3>
+
+                        <p>
+                            در اختیار قرار دادن قابلیت‌های دیجیتال کسب‌وکار به سامانه‌های خارجی و شرکای تجاری، با امکان استفاده از روش‌هایی مانند API Key برای شناسایی و کنترل دسترسی مصرف‌کنندگان.
+                        </p>
+
+                        <span class="profile-tag">ارتباط با سامانه‌های خارجی</span>
+                    </article>
+
+                    <article class="profile-card">
+                        <div class="profile-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M18 8A6 6 0 0 0 7.5 4.5L6 6M6 6V2.5M6 6H9.5M6 16A6 6 0 0 0 16.5 19.5L18 18M18 18V21.5M18 18H14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+
+                        <span class="profile-code">WEBHOOK</span>
+                        <h3>ارتباط رویدادمحور</h3>
+
+                        <p>
+                            ارسال یا دریافت اعلان‌های رویدادی میان سرویس‌ها، بدون نیاز به بررسی مداوم وضعیت آن‌ها. ارتباطات Webhook می‌توانند با سازوکار امضای دیجیتال برای اعتبارسنجی پیام‌ها همراه باشند.
+                        </p>
+
+                        <span class="profile-tag">ارتباط مبتنی بر رویداد</span>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Capabilities -->
+        <section class="section capabilities-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">قابلیت‌های کلیدی</span>
+                    <h2>ابزارهای موردنیاز برای مدیریت APIها</h2>
+                    <p>
+                        اجزای اصلی مدیریت ارتباطات API را در یک بستر یکپارچه در اختیار داشته باشید.
+                    </p>
+                </div>
+
+                <div class="capabilities-grid">
+
+                    <article class="capability">
+                        <div class="capability-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.7" />
+                                <path d="M8 9H16M8 13H13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>مدیریت Endpointها</h3>
+                            <p>تعریف و سازمان‌دهی نقاط دسترسی API و مدیریت ساختار ارتباطات.</p>
+                        </div>
+                    </article>
+
+                    <article class="capability">
+                        <div class="capability-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="4" y="10" width="16" height="11" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+                                <path d="M8 10V7A4 4 0 0 1 16 7V10M12 14V17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>مدیریت احراز هویت</h3>
+                            <p>انتخاب روش مناسب شناسایی و دسترسی متناسب با نوع ارتباط.</p>
+                        </div>
+                    </article>
+
+                    <article class="capability">
+                        <div class="capability-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.7" />
+                                <circle cx="18" cy="6" r="3" stroke="currentColor" stroke-width="1.7" />
+                                <circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="1.7" />
+                                <path d="M9 11L15 7.5M9 13L15 16.5" stroke="currentColor" stroke-width="1.7" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>اتصال سرویس‌ها</h3>
+                            <p>فراهم‌کردن مسیر ارتباطی میان APIها و سرویس‌های موردنیاز.</p>
+                        </div>
+                    </article>
+
+                    <article class="capability">
+                        <div class="capability-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M18 8A6 6 0 0 0 7.5 4.5L6 6M6 6V2.5M6 6H9.5M6 16A6 6 0 0 0 16.5 19.5L18 18M18 18V21.5M18 18H14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>مدیریت Webhook</h3>
+                            <p>تعریف ارتباطات رویدادمحور ورودی و خروجی میان سامانه‌ها.</p>
+                        </div>
+                    </article>
+
+                    <article class="capability">
+                        <div class="capability-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M16 21V19C16 17.3 14.7 16 13 16H6C4.3 16 3 17.3 3 19V21M9.5 12A4 4 0 1 0 9.5 4A4 4 0 0 0 9.5 12Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                                <path d="M17 8H22M19.5 5.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>مدیریت مصرف‌کنندگان</h3>
+                            <p>سازمان‌دهی دسترسی اپلیکیشن‌ها و سامانه‌های متصل.</p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Ecosystem -->
+        <section class="section ecosystem" id="ecosystem">
+            <div class="container">
+
+                <div class="ecosystem-card">
+
+                    <div class="ecosystem-content">
+                        <span class="eyebrow">بخشی از Elnus</span>
+
+                        <h2>بخشی از یک اکوسیستم یکپارچه</h2>
+
+                        <p>
+                            API Gateway تنها یک ابزار مستقل برای مدیریت API نیست؛ بلکه یکی از اجزای زیرساختی اکوسیستم Elnus است.
+                            در کنار سایر قابلیت‌های إلنوس، این محصول می‌تواند به سازمان‌ها کمک کند سرویس‌های دیجیتال خود را توسعه دهند، سامانه‌های مختلف را به یکدیگر متصل کنند و خدمات خود را در بسترهای متنوع‌تری ارائه دهند.
+                        </p>
+
+                        <div class="ecosystem-points">
+                            <div class="ecosystem-point">
+                                <span class="check">✓</span>
+                                یکپارچگی با سایر قابلیت‌های Elnus
+                            </div>
+                            <div class="ecosystem-point">
+                                <span class="check">✓</span>
+                                ایجاد مسیرهای ارتباطی میان سامانه‌ها
+                            </div>
+                            <div class="ecosystem-point">
+                                <span class="check">✓</span>
+                                بستری برای توسعه خدمات دیجیتال
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ecosystem-art" aria-hidden="true">
+                        <div class="ecosystem-line line-one"></div>
+                        <div class="ecosystem-line line-two"></div>
+                        <div class="ecosystem-line line-three"></div>
+
+                        <div class="ecosystem-satellite sat-one">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.7" />
+                                <path d="M8 9H16M8 13H16M8 17H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                            </svg>
+                        </div>
+
+                        <div class="ecosystem-satellite sat-two">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="1.7" />
+                                <path d="M12 12L20 7.5M12 12V21M12 12L4 7.5" stroke="currentColor" stroke-width="1.5" />
+                            </svg>
+                        </div>
+
+                        <div class="ecosystem-satellite sat-three">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7" />
+                                <path d="M3.5 12H20.5M12 3.5C14.5 6 15.5 9 15.5 12C15.5 15 14.5 18 12 20.5" stroke="currentColor" stroke-width="1.5" />
+                            </svg>
+                        </div>
+
+                        <div class="ecosystem-hub">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path d="M24 4L42 14V34L24 44L6 34V14L24 4Z" stroke="currentColor" stroke-width="2" />
+                                <path d="M15 17L9 24L15 31M33 17L39 24L33 31M29 14L19 34" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section" id="contact">
+            <div class="container">
+                <div class="cta-card">
+                    <span class="eyebrow">شروع یک ارتباط جدید</span>
+
+                    <h2>آماده توسعه ارتباطات دیجیتال کسب‌وکار خود هستید؟</h2>
+
+                    <p>
+                        با راهکارهای Elnus آشنا شوید و برای بررسی نیازهای کسب‌وکار خود با ما در ارتباط باشید.
+                    </p>
+
+                    <a href="mailto:Elnus.ir@gmail.com" class="btn btn-primary">
+                        ارتباط با تیم إلنوس
+                        <span class="arrow">←</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <a href="/" class="footer-brand">إلنوس Elnus<span>.</span></a>
+
+            <p class="footer-copy">
+                © تمامی حقوق برای Elnus محفوظ است.
+            </p>
+
+            <a href="/" class="footer-link">
+                بازگشت به وب‌سایت إلنوس
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>
